@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+dataset/zomato.csv
+.env
+.env.*
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

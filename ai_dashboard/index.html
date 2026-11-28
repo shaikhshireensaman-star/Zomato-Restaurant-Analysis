@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zomato Intelligence | Bengaluru Restaurant Analytics</title>
+    <!-- Favicon & Stylesheets -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+
+    <!-- SITE HEADER -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="brand-section">
+                <div class="brand-crest">✦</div>
+                <div class="brand-text">
+                    <h1>ZOMATO <span>INTELLIGENCE</span></h1>
+                    <span class="brand-subtitle">Bengaluru Market Analytics</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <nav class="nav-links">
+                    <a href="#overview" class="nav-link active">Overview</a>
+                    <a href="#analytics" class="nav-link">Analytics</a>
+                    <a href="#explorer" class="nav-link">Restaurant Explorer</a>
+                </nav>
+
+                <div class="status-badge">
+                    <span class="status-indicator"></span>
+                    <span>51,717 Records Verified</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD CONTAINER -->
+    <main class="dashboard-wrapper" id="overview">
+
+        <!-- HERO HEADER -->
+        <section class="hero-banner">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span>◈</span>
+                    <span>Executive Analytics Dashboard</span>
+                </div>
+                <h2>Bengaluru Restaurant <span>Market Intelligence</span></h2>
+                <p>
+                    Comprehensive data-driven exploration of 51,717 restaurant listings across 93 Bengaluru neighborhoods. Analyzed by pricing patterns, dining categories, customer ratings, and reservation dynamics.
+                </p>
+            </div>
+
+            <div class="hero-meta">
+                <div class="meta-pill">
+                    <span>Source Dataset</span>
+                    <span>Zomato Bengaluru (Real Data)</span>
+                </div>
+                <div class="meta-pill">
+                    <span>Market Hubs</span>
+                    <span>93 Micro-Markets</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- KPI CARDS SECTION -->
+        <section class="kpi-section">
+            <div class="kpi-grid">
+
+                <!-- KPI 1 -->
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Total Listings</span>
+                        <div class="kpi-icon">▤</div>
+                    </div>
+                    <div class="kpi-value" id="kpiTotalListings">51,717</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-badge gold">100% Real</span>
+                        <span>Across all 30 delivery zones</span>
+                    </div>
+                </div>
+
+                <!-- KPI 2 -->
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Unique Outlets</span>
+                        <div class="kpi-icon">🏛</div>
+                    </div>
+                    <div class="kpi-value" id="kpiUniqueOutlets">12,499</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-badge emerald">Deduplicated</span>
+                        <span>8,792 unique brands</span>
+                    </div>
+                </div>
+
+                <!-- KPI 3 -->
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Average Rating</span>
+                        <div class="kpi-icon">★</div>
+                    </div>
+                    <div class="kpi-value" id="kpiAvgRating">3.70 <small>/ 5.0</small></div>
+                    <div class="kpi-footer">
+                        <span class="kpi-badge gold">Benchmark</span>
+                        <span>41,665 rated restaurants</span>
+                    </div>
+                </div>
+
+                <!-- KPI 4 -->
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Avg Cost for Two</span>
+                        <div class="kpi-icon">₹</div>
+                    </div>
+                    <div class="kpi-value" id="kpiAvgCost">₹555</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-badge gold">Median: ₹400</span>
+                        <span>Ranging ₹40 to ₹6,000</span>
+                    </div>
+                </div>
+
+                <!-- KPI 5 -->
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Customer Votes</span>
+                        <div class="kpi-icon">👥</div>
+                    </div>
+                    <div class="kpi-value" id="kpiTotalVotes">14.67M</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-badge gold">Engagement</span>
+                        <span>Exact: 14,671,985 votes</span>
+                    </div>
+                </div>
+
+                <!-- KPI 6 -->
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Online Order</span>
+                        <div class="kpi-icon">⚡</div>
+                    </div>
+                    <div class="kpi-value" id="kpiOnlinePct">58.9%</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-badge emerald">30,444 Outlets</span>
+                        <span>Mean rating: 3.72</span>
+                    </div>
+                </div>
+
+                <!-- KPI 7 -->
+                <div class="kpi-card">
+                    <div class="kpi-header">
+                        <span class="kpi-title">Table Booking</span>
+                        <div class="kpi-icon">🍴</div>
+                    </div>
+                    <div class="kpi-value" id="kpiBookingPct">12.5%</div>
+                    <div class="kpi-footer">
+                        <span class="kpi-badge emerald">+0.52 Rating</span>
+                        <span>Avg rating: 4.14 vs 3.62</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ANALYTICS SECTION -->
+        <section class="analytics-section" id="analytics">
+            <div class="section-title-wrap">
+                <div>
+                    <span class="sub">Market Insights</span>
+                    <h3>Interactive Visualizations</h3>
+                </div>
+                <div class="chart-pill">Live Chart.js Integration</div>
+            </div>
+
+            <!-- CHARTS GRID -->
+            <div class="charts-grid">
+
+                <!-- CHART 1: RATING DISTRIBUTION -->
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <div>
+                            <span class="label">Customer Scores</span>
+                            <h4>Restaurant Rating Distribution</h4>
+                            <p>Categorized distribution across rated restaurants</p>
+                        </div>
+                        <span class="chart-pill">41,665 Rated</span>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="ratingDistChart"></canvas>
+                    </div>
+                    <div class="chart-callout-footer">
+                        <span>Modal Bracket: <strong>3.5 - 3.9 (Good) with 17,766 outlets</strong></span>
+                        <span>Exceptional (&ge;4.5): <strong>1,244</strong></span>
+                    </div>
+                </div>
+
+                <!-- CHART 2: ONLINE ORDER AVAILABILITY -->
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <div>
+                            <span class="label">Delivery Logistics</span>
+                            <h4>Online Ordering Adoption</h4>
+                            <p>Proportion of restaurants offering delivery orders</p>
+                        </div>
+                        <span class="chart-pill">51,717 Outlets</span>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="onlineOrderChart"></canvas>
+                    </div>
+                    <div class="chart-callout-footer">
+                        <span>Online Available: <strong>30,444 (58.87%)</strong></span>
+                        <span>Dine-In Only: <strong>21,273 (41.13%)</strong></span>
+                    </div>
+                </div>
+
+                <!-- CHART 3: TABLE BOOKING & RATING ADVANTAGE -->
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <div>
+                            <span class="label">Dining Experience</span>
+                            <h4>Table Reservation & Rating Impact</h4>
+                            <p>Booking availability correlated with customer rating advantage</p>
+                        </div>
+                        <span class="chart-pill">+0.52 Star Advantage</span>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="tableBookingChart"></canvas>
+                    </div>
+                    <div class="chart-callout-footer">
+                        <span>Reservations Enabled: <strong>Avg Rating 4.14 / 5.0</strong></span>
+                        <span>No Reservations: <strong>Avg Rating 3.62 / 5.0</strong></span>
+                    </div>
+                </div>
+
+                <!-- CHART 4: TOP CUISINES -->
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <div>
+                            <span class="label">Culinary Trends</span>
+                            <h4>Top 10 Popular Cuisines</h4>
+                            <p>Highest frequency cuisines in Bengaluru listings</p>
+                        </div>
+                        <span class="chart-pill">Ranked by Volume</span>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="topCuisinesChart"></canvas>
+                    </div>
+                    <div class="chart-callout-footer">
+                        <span>#1 North Indian: <strong>21,085</strong></span>
+                        <span>#2 Chinese: <strong>15,547</strong></span>
+                        <span>#3 South Indian: <strong>8,644</strong></span>
+                    </div>
+                </div>
+
+                <!-- CHART 5: TOP LOCATIONS -->
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <div>
+                            <span class="label">Geographic Clusters</span>
+                            <h4>Top 10 Restaurant Hubs</h4>
+                            <p>Restaurant density and average dining cost per neighborhood</p>
+                        </div>
+                        <span class="chart-pill">Density & Cost</span>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="topLocationsChart"></canvas>
+                    </div>
+                    <div class="chart-callout-footer">
+                        <span>Dense Hub: <strong>BTM (5,124 @ ₹396)</strong></span>
+                        <span>Premium Hub: <strong>Koramangala 5th Block (4.01★ @ ₹664)</strong></span>
+                    </div>
+                </div>
+
+                <!-- CHART 6: PRICE SEGMENTATION -->
+                <div class="chart-card">
+                    <div class="chart-card-header">
+                        <div>
+                            <span class="label">Pricing Dynamics</span>
+                            <h4>Market Price Segmentation</h4>
+                            <p>Breakdown across budget, moderate, premium & luxury dining</p>
+                        </div>
+                        <span class="chart-pill">Cost for Two</span>
+                    </div>
+                    <div class="chart-canvas-wrap">
+                        <canvas id="priceDistChart"></canvas>
+                    </div>
+                    <div class="chart-callout-footer">
+                        <span>Budget (≤₹300): <strong>36.1%</strong></span>
+                        <span>Moderate (₹301-₹700): <strong>42.7%</strong></span>
+                        <span>Premium (₹701-₹1500): <strong>17.7%</strong></span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- RESTAURANT EXPLORER SECTION -->
+        <section class="explorer-section" id="explorer">
+            <div class="section-title-wrap">
+                <div>
+                    <span class="sub">Directory Explorer</span>
+                    <h3>Interactive Restaurant Explorer</h3>
+                </div>
+                <div class="chart-pill">12,499 Unique Outlets</div>
+            </div>
+
+            <!-- FILTER PANEL -->
+            <div class="filter-panel">
+                <div class="filter-panel-header">
+                    <div class="filter-title">
+                        <span>⚙</span>
+                        <span>Multi-Dimensional Search & Filters</span>
+                    </div>
+                    <button class="btn-reset" id="resetBtn">
+                        <span>↺</span>
+                        <span>Reset All Filters</span>
+                    </button>
+                </div>
+
+                <div class="filter-controls-grid">
+
+                    <!-- Search Input -->
+                    <div class="control-group">
+                        <label for="searchInput">Search Restaurant, Cuisine, Address</label>
+                        <div class="search-input-wrap">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" id="searchInput" class="custom-input" placeholder="e.g. Empire, Biryani, Koramangala...">
+                        </div>
+                    </div>
+
+                    <!-- Min Rating Filter -->
+                    <div class="control-group">
+                        <label for="ratingFilter">Min Rating</label>
+                        <select id="ratingFilter" class="custom-select">
+                            <option value="all">All Ratings</option>
+                            <option value="4.5">4.5+ (Exceptional)</option>
+                            <option value="4.0">4.0+ (Very Good)</option>
+                            <option value="3.5">3.5+ (Good)</option>
+                            <option value="3.0">3.0+ (Average)</option>
+                        </select>
+                    </div>
+
+                    <!-- Price Category Filter -->
+                    <div class="control-group">
+                        <label for="priceFilter">Price Tier</label>
+                        <select id="priceFilter" class="custom-select">
+                            <option value="all">All Price Ranges</option>
+                            <option value="Budget">Budget (&le; ₹300)</option>
+                            <option value="Moderate">Moderate (₹301 - ₹700)</option>
+                            <option value="Premium">Premium (₹701 - ₹1500)</option>
+                            <option value="Luxury">Luxury (&gt; ₹1500)</option>
+                        </select>
+                    </div>
+
+                    <!-- Location Filter -->
+                    <div class="control-group">
+                        <label for="locationFilter">Neighborhood</label>
+                        <select id="locationFilter" class="custom-select">
+                            <option value="all">All Neighborhoods (93)</option>
+                        </select>
+                    </div>
+
+                    <!-- Cuisine Filter -->
+                    <div class="control-group">
+                        <label for="cuisineFilter">Cuisine</label>
+                        <select id="cuisineFilter" class="custom-select">
+                            <option value="all">All Cuisines</option>
+                        </select>
+                    </div>
+
+                    <!-- Online Order Filter -->
+                    <div class="control-group">
+                        <label for="onlineFilter">Online Order</label>
+                        <select id="onlineFilter" class="custom-select">
+                            <option value="all">All</option>
+                            <option value="yes">Available</option>
+                            <option value="no">Not Available</option>
+                        </select>
+                    </div>
+
+                    <!-- Table Booking Filter -->
+                    <div class="control-group">
+                        <label for="bookingFilter">Table Booking</label>
+                        <select id="bookingFilter" class="custom-select">
+                            <option value="all">All</option>
+                            <option value="yes">Available</option>
+                            <option value="no">Not Available</option>
+                        </select>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ACTIVE FILTERS SUMMARY BAR -->
+            <div class="filter-active-summary">
+                <div class="active-count">
+                    Showing <strong id="filteredCount">12,499</strong> restaurants matching current filters
+                </div>
+                <div class="active-tags" id="activeFilterTags">
+                    <!-- Dynamic tag pills for active filters -->
+                </div>
+            </div>
+
+            <!-- RESTAURANTS TABLE -->
+            <div class="table-card">
+                <div class="table-responsive">
+                    <table class="restaurant-table">
+                        <thead>
+                            <tr>
+                                <th class="sortable" data-sort="name">Restaurant Outlet ⇅</th>
+                                <th class="sortable" data-sort="location">Location ⇅</th>
+                                <th>Cuisines</th>
+                                <th class="sortable" data-sort="rate_num">Rating ⇅</th>
+                                <th class="sortable" data-sort="cost">Cost for Two ⇅</th>
+                                <th class="sortable" data-sort="votes">Votes ⇅</th>
+                                <th>Services</th>
+                            </tr>
+                        </thead>
+                        <tbody id="restaurantTableBody">
+                            <!-- Populated dynamically via app.js -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- TABLE EMPTY STATE -->
+                <div id="tableEmptyState" class="table-empty" style="display: none;">
+                    <div class="empty-icon">🍽</div>
+                    <h4>No Matching Restaurants Found</h4>
+                    <p>Try adjusting your search terms, relaxing the rating threshold, or clearing some filters.</p>
+                </div>
+
+                <!-- TABLE PAGINATION FOOTER -->
+                <div class="table-footer">
+                    <div class="page-size-selector">
+                        <span>Rows per page:</span>
+                        <select id="pageSizeSelect">
+                            <option value="10">10</option>
+                            <option value="25" selected>25</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+
+                    <div class="pagination-info" id="paginationInfo">
+                        Showing 1–25 of 12,499 restaurants
+                    </div>
+
+                    <div class="pagination-nav" id="paginationNav">
+                        <!-- Dynamic pagination buttons -->
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>
+            Zomato Restaurant Analytics Dashboard • Crafted with <span>Luxury Dark Charcoal & Champagne Gold UI</span> • 100% Real Data Verified
+        </p>
+    </footer>
+
+    <!-- Chart.js & Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
